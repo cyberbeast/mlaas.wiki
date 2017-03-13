@@ -10,3 +10,7 @@ The MLaaS Distributed Framework is an automated framework for scheduling tasks o
     cd server/distributedframework
     docker-compose up --build
 
+***
+## SOLVED ISSUES:
+1. docker-compose runs successfully, but services exit throwing Error Message: `standard_init_linux.go:178: exec user process caused "no such file or directory"`
+    * __SOLUTION__ `dos2unix run_*`
