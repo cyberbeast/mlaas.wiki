@@ -1,2 +1,2 @@
 Wiki Contributers:
-[cyberbeast](github.com/cyberbeast)
+[cyberbeast](https://github.com/cyberbeast)
