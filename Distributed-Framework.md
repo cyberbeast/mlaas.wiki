@@ -11,7 +11,7 @@ The MLaaS Distributed Framework is an automated framework for scheduling tasks o
 
 ## **env file**
 
-First create a file called "env" under server/distribuedframework with the following content:
+First create a file called "env" under server/distributedframework with the following content:
 
     export AWS_ACCESS_KEY_ID="<<YOUR_ACCESS_KEY_ID>>"
     export AWS_SECRET_ACCESS_KEY="<<YOUR_AWS_SECRET_ACCESS_KEY>>"
