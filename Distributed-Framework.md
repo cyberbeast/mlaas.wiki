@@ -9,20 +9,35 @@ The MLaaS Distributed Framework is an automated framework for scheduling tasks o
 > 2. virtualbox (to run a docker machine locally for testing)
 > 3. Cloud Provider keys (Currently AWS EC2 is supported)
 
-##**env file**
+The first step to building the distributed framework is to prepare the necessary configuration files for the services that will be compiled by the framework specifications.
+ 
+* ## **Cloud Provider config**
 
-First create a file called "env" under server/distribuedframework with the following content:
+    First create a file called "env" under server/distributedframework with the following content:
 
-    export AWS_ACCESS_KEY_ID="<<YOUR_ACCESS_KEY_ID>>"
-    export AWS_SECRET_ACCESS_KEY="<<YOUR_AWS_SECRET_ACCESS_KEY>>"
-    export AWS_VPC_ID="<<YOUR_AWS_VPC_ID>>"
+        export AWS_ACCESS_KEY_ID="<<YOUR_ACCESS_KEY_ID>>"
+        export AWS_SECRET_ACCESS_KEY="<<YOUR_AWS_SECRET_ACCESS_KEY>>"
+        export AWS_VPC_ID="<<YOUR_AWS_VPC_ID>>"
 
+<<<<<<< HEAD
 ##**redis config**
+=======
+* ## **Gunicorn config**
 
-The third step is to define the redis config file. Again, feel free to specify any custom settings and configuration as per your requirements. The important configuration to be specified is the binding of the process to all interfaces. Make sure to include the following line in your config file.
+    Next create the config file ("gunicorn_config.py") for gunicorn under server/distributedframework. The content of this config file needs to follow the specifications laid down by gunicorn. Refer to their website for documentation about that. The important thing to specify in this config file is to express the binding for gunicorn to '0.0.0.0:5000'. Make sure to include the following line in your config file.
 
-    bind 0.0.0.0
+        bind = os.getenv('GUNICORN_BIND', '0.0.0.0:5000')
 
+* ## **Redis config**
+>>>>>>> fb684cc35a2704b27da26dad565b649347d59f68
+
+    The third step is to define the redis config file. Again, feel free to specify any custom settings and configuration as per your requirements. The important configuration to be specified is the binding of the process to all interfaces. Make sure to include the following line in your config file.
+
+        bind 0.0.0.0
+
+After preparation of the config files required for the platform, the next step is to build the multi-container docker application. Before doing that, it is important to provision for docker-machine instances to run the services. Currently, the distributed platform supports Amazon AWS only and consequently the following instructions are AWS specific **ONLY**.
+
+    <<INSERT AWS INSTRUCTIONS HERE...>>
     cd server/distributedframework
     docker-compose up --build
 
