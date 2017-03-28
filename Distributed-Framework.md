@@ -9,7 +9,7 @@ The MLaaS Distributed Framework is an automated framework for scheduling tasks o
 > 2. Docker-machine
 > 3. virtualbox (to run a docker machine locally for testing)
 > 4. Cloud Provider keys (Currently AWS EC2 is supported)
-
+ 
 The first step to building the distributed framework is to prepare the necessary configuration files for the services that will be compiled by the framework specifications.
  
 * ## **Cloud Provider config**
