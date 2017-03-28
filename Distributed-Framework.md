@@ -17,12 +17,6 @@ First create a file called "env" under server/distribuedframework with the follo
     export AWS_SECRET_ACCESS_KEY="<<YOUR_AWS_SECRET_ACCESS_KEY>>"
     export AWS_VPC_ID="<<YOUR_AWS_VPC_ID>>"
 
-##**gunicorn_config**
-
-Next create the config file ("gunicorn_config.py") for gunicorn under server/distributedframework. The content of this config file needs to follow the specifications laid down by gunicorn. Refer to their website for documentation about that. The important thing to specify in this config file is to express the binding for gunicorn to '0.0.0.0:5000'. Make sure to include the following line in your config file.
-
-    bind = os.getenv('GUNICORN_BIND', '0.0.0.0:5000')
-
 ##**redis config**
 
 The third step is to define the redis config file. Again, feel free to specify any custom settings and configuration as per your requirements. The important configuration to be specified is the binding of the process to all interfaces. Make sure to include the following line in your config file.
